@@ -1,0 +1,41 @@
+name: Release CLI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cmd/oc-ols/**"
+      - "cli/**"
+      - "go.mod"
+      - "go.sum"
+      - ".goreleaser.yaml"
+      - ".github/workflows/release-cli.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+
+      - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7
+        with:
+          args: release --snapshot --clean
+
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
+        with:
+          tag_name: latest
+          name: Latest CLI Build
+          prerelease: false
+          make_latest: true
+          files: |
+            dist/*.tar.gz
+            dist/checksums.txt
