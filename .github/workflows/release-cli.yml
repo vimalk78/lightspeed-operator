@@ -11,7 +11,7 @@ on:
       - ".goreleaser.yaml"
       - ".github/workflows/release-cli.yml"
 
-# Each run publishes to the same rolling release.
+# Each run publishes to the same rolling release. Test supersession.
 concurrency:
   group: oc-ols-latest-release
   cancel-in-progress: true
