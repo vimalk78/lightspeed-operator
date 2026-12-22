@@ -63,7 +63,7 @@ jobs:
           assets=("${archives[@]}" checksums.txt)
           diff -u <(sha256sum "${archives[@]}" | sort) <(sort checksums.txt)
           gh release create "$tag" --draft --target "$GITHUB_SHA" \
-            --title "oc-ols ${GITHUB_SHA:0:12}" "${archives[@]}"
+            --title "oc-ols ${GITHUB_SHA:0:12}" "${assets[@]}"
 
           release=$(gh release view "$tag" --json isDraft,assets)
           jq -e --argjson count "${#assets[@]}" \
